@@ -2,15 +2,17 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css">
     <title>RawBin</title>
   </head>
   <body>
     <div class="container">
 
+      <!-- Left: instructions -->
       <div class="instructions item">
 
-        <div class="iconbar">
+        <div class="iconbar" data-step="1">
           <div class="step section1">
             <h1>1. Feed Waste Paper</h1>
             <p>Feed your dry waste paper through the opening marked with the red arrow.</p>
@@ -22,7 +24,7 @@
 
         <hr>
 
-        <div class="iconbar">
+        <div class="iconbar" data-step="2">
           <div class="step section1">
             <h1>2. Count to 3</h1>
             <p>The system will scan the material for contamination till you do that.</p>
@@ -34,7 +36,7 @@
 
         <hr>
 
-        <div class="iconbar">
+        <div class="iconbar" data-step="3">
           <div class="step section1">
             <h1>3. Get Paid</h1>
             <p>Scan your college ID to transfer the amount to your student account.
@@ -50,25 +52,44 @@
 
       </div>
 
+      <!-- Right: system status + metrics -->
       <div class="system item">
         <div class="status section2">
-          <p class="message">Please feed waste paper.</p>
+          <p class="message" id="status-message">Please feed waste paper.</p>
         </div>
 
         <div class="section2">
           <div class="metrics">
             <div class="weight">
-              <h2>1.00</h2>
+              <h2 id="weight-display">0.00</h2>
               <h3 class="unit">lbs</h3>
             </div>
             <div class="amount">
-              <h2>0.20</h2>
+              <h2 id="amount-display">0.00</h2>
               <h3 class="unit">$</h3>
             </div>
           </div>
         </div>
+
+        <!-- Demo controls -->
+        <div class="demo-controls">
+          <button onclick="simulateFlow()">Demo Flow</button>
+          <button onclick="resetFlow()">Reset</button>
+        </div>
       </div>
 
     </div>
+
+    <!-- Success overlay -->
+    <div class="success-overlay" id="success-overlay" aria-hidden="true">
+      <div class="success-card">
+        <div class="checkmark">&#10003;</div>
+        <h2>Payment Transferred!</h2>
+        <p id="success-summary"></p>
+        <button onclick="resetFlow()">Start Over</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
   </body>
 </html>

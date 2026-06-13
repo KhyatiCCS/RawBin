@@ -5,6 +5,7 @@ article,aside,details,figcaption,figure,footer,header,hgroup,nav,section,summary
 /* Box-sizing border-box */
 * { -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; }
 
+/* ── Layout ── */
 .container {
   display: flex;
   min-height: 100vh;
@@ -19,12 +20,21 @@ article,aside,details,figcaption,figure,footer,header,hgroup,nav,section,summary
   justify-content: space-around;
 }
 
+.system {
+  display: flex;
+  flex-direction: column;
+  width: 33.33%;
+  background: #474442;
+}
+
+/* ── Typography ── */
 h1 {
   font-family: roboto;
   color: #474643;
   font-weight: 800;
   font-size: 50px;
   margin: 3px;
+  transition: color 0.3s;
 }
 
 p {
@@ -50,6 +60,7 @@ hr {
   border: 2px solid #f9e572;
 }
 
+/* ── Step rows ── */
 .section1 {
   padding: 80px;
 }
@@ -57,6 +68,24 @@ hr {
 .iconbar {
   display: flex;
   align-items: center;
+  transition: background 0.4s;
+}
+
+/* Active step highlight */
+.iconbar.active {
+  background: rgba(255, 220, 0, 0.35);
+}
+
+.iconbar.active h1 {
+  color: #7a5f00;
+}
+
+.iconbar.done h1 {
+  color: #aaa;
+}
+
+.iconbar.done .icon {
+  opacity: 0.4;
 }
 
 .step {
@@ -66,13 +95,7 @@ hr {
   width: 75%;
 }
 
-.system {
-  display: flex;
-  flex-direction: column;
-  width: 33.33%;
-  background: #474442;
-}
-
+/* ── System panel ── */
 .status {
   background: #96948a;
   padding: 50px;
@@ -91,7 +114,6 @@ hr {
   padding: 80px;
   display: flex;
   flex-direction: column;
-  height: 66.66%;
   font-size: 50px;
   font-family: monospace;
   margin-left: 50px;
@@ -112,7 +134,33 @@ hr {
   align-items: baseline;
 }
 
-/* "How does that work?" tooltip */
+/* ── Demo controls ── */
+.demo-controls {
+  display: flex;
+  gap: 12px;
+  padding: 24px 40px;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.demo-controls button {
+  background: #f9e572;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-family: roboto, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  color: #474643;
+  transition: background 0.2s;
+}
+
+.demo-controls button:hover {
+  background: #f0d93a;
+}
+
+/* ── Tooltip ── */
 .info {
   position: relative;
   margin-left: 8px;
@@ -141,4 +189,113 @@ hr {
 
 .info:hover .tooltip {
   display: block;
+}
+
+/* ── Success overlay ── */
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-overlay.visible {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.success-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 60px 80px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-width: 440px;
+  width: 90%;
+}
+
+.checkmark {
+  font-size: 80px;
+  color: #4caf50;
+  line-height: 1;
+  margin-bottom: 16px;
+  animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-card h2 {
+  background: none;
+  padding: 0;
+  font-family: roboto, sans-serif;
+  font-size: 32px;
+  color: #474643;
+  margin: 0 0 12px;
+}
+
+.success-card p {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.success-card button {
+  background: #ffef96;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 36px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #474643;
+}
+
+.success-card button:hover {
+  background: #f9e572;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .instructions,
+  .system {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .section1 {
+    padding: 30px;
+  }
+
+  .iconbar .icon {
+    display: none;
+  }
+
+  .metrics {
+    padding: 40px;
+    margin-left: 0;
+    font-size: 36px;
+  }
+
+  .status {
+    padding: 30px;
+    height: auto;
+  }
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0); }
+  100% { transform: scale(1); }
 }
